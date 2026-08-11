@@ -1,0 +1,460 @@
+/* ==========================================
+   Calm Moments - 商用レベル CSS
+   ========================================== */
+
+/* --- CSS Custom Properties --- */
+:root {
+    --color-primary: #1a2332;
+    --color-primary-light: #2d3e50;
+    --color-accent: #64b5f6;
+    --color-accent-glow: rgba(100, 181, 246, 0.3);
+    --color-pro: #f59e0b;
+    --color-pro-glow: rgba(245, 158, 11, 0.3);
+    --color-success: #4caf50;
+    --color-text: #e8eaed;
+    --color-text-muted: #9aa0a6;
+    --color-bg: #0f1923;
+    --color-surface: #1a2332;
+    --color-surface-hover: #243040;
+    --font-body: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 50%;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, var(--color-bg) 0%, #0d1520 100%);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- App Wrapper --- */
+.app-wrapper {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Header --- */
+.app-header {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.app-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-text);
+    letter-spacing: 0.02em;
+}
+
+.app-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin-top: 0.25rem;
+}
+
+/* --- Timer Section --- */
+.timer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.timer-ring {
+    position: relative;
+    width: 220px;
+    height: 220px;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-track {
+    fill: none;
+    stroke: var(--color-primary-light);
+    stroke-width: 6;
+}
+
+.timer-progress {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 565.48;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear;
+    filter: drop-shadow(0 0 8px var(--color-accent-glow));
+}
+
+.timer-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.timer-time {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: var(--color-text);
+    display: block;
+}
+
+.timer-label {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* --- Duration Selector --- */
+.duration-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.duration-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.6rem 0.4rem;
+    background: var(--color-primary-light);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    font-family: var(--font-body);
+}
+
+.duration-btn:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.duration-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.duration-btn.active {
+    border-color: var(--color-accent);
+    background: rgba(100, 181, 246, 0.1);
+}
+
+.duration-btn.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.duration-btn.locked:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.duration-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.duration-unit {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+}
+
+/* --- Badges --- */
+.badge {
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-free {
+    background: rgba(76, 175, 80, 0.2);
+    color: var(--color-success);
+}
+
+.badge-pro {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--color-pro);
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-accent) 0%, #42a5f5 100%);
+    color: var(--color-primary);
+    box-shadow: 0 4px 12px var(--color-accent-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--color-accent-glow);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: var(--color-primary-light);
+    color: var(--color-text);
+}
+
+.btn-secondary:hover {
+    background: var(--color-surface-hover);
+}
+
+.btn-pro {
+    background: linear-gradient(135deg, var(--color-pro) 0%, #f97316 100%);
+    color: #1a1a1a;
+    width: 100%;
+    box-shadow: 0 4px 12px var(--color-pro-glow);
+}
+
+.btn-pro:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--color-pro-glow);
+}
+
+.btn-large {
+    padding: 0.9rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+.btn-icon {
+    font-size: 1.1em;
+}
+
+.controls {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* --- Sound Section --- */
+.sound-section {
+    width: 100%;
+    text-align: center;
+}
+
+.sound-label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.sound-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.sound-btn {
+    padding: 0.5rem 0.8rem;
+    background: var(--color-primary-light);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-body);
+}
+
+.sound-btn:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-accent);
+}
+
+.sound-btn.active {
+    border-color: var(--color-accent);
+    background: rgba(100, 181, 246, 0.1);
+}
+
+/* --- Upsell Card --- */
+.upsell-card {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(249, 115, 22, 0.08) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.upsell-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-pro);
+    background: rgba(245, 158, 11, 0.15);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.5rem;
+}
+
+.upsell-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.upsell-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.upsell-features li {
+    padding: 0.3rem 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+/* --- Footer --- */
+.app-footer {
+    text-align: center;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+}
+
+/* --- Responsive --- */
+@media (max-width: 400px) {
+    .app-wrapper {
+        padding: 1rem;
+        gap: 1rem;
+    }
+    .app-title { font-size: 1.5rem; }
+    .timer-ring { width: 180px; height: 180px; }
+    .timer-time { font-size: 2rem; }
+    .duration-selector { grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+    .duration-btn { padding: 0.5rem 0.3rem; }
+    .btn-large { padding: 0.8rem 2rem; font-size: 1rem; }
+}
+
+@media (min-width: 768px) {
+    .app-wrapper { max-width: 520px; }
+    .timer-ring { width: 250px; height: 250px; }
+    .timer-time { font-size: 3rem; }
+}
+
+/* --- Accessibility --- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --color-bg: #f0f4f8;
+        --color-surface: #ffffff;
+        --color-primary: #1a2332;
+        --color-primary-light: #e8eef3;
+        --color-surface-hover: #dce3ea;
+        --color-text: #1a2332;
+        --color-text-muted: #5f6b7a;
+    }
+}
+
+/* --- Skip Link --- */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    padding: 0.5rem 1rem;
+    background: var(--color-accent);
+    color: var(--color-primary);
+    z-index: 100;
+    border-radius: 0 0 var(--radius-sm) 0;
+}
+.skip-link:focus { top: 0; }

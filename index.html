@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="心を落ち着けるマインドフルネスタイマー。呼吸法と音でリラックスタイムをサポートします。">
+    <meta name="theme-color" content="#1a2332">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧘</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <title>Calm Moments - マインドフルネスタイマー</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="app-header" role="banner">
+            <div class="logo" aria-hidden="true">🧘</div>
+            <h1 class="app-title">Calm Moments</h1>
+            <p class="app-subtitle">心を整える、静かなひとときを</p>
+        </header>
+
+        <!-- Timer Section -->
+        <main class="timer-section" role="main">
+            <div class="timer-ring" id="timerRing" aria-hidden="true">
+                <svg viewBox="0 0 200 200" class="timer-svg">
+                    <circle class="timer-track" cx="100" cy="100" r="90" />
+                    <circle class="timer-progress" id="timerProgress" cx="100" cy="100" r="90" />
+                </svg>
+                <div class="timer-display">
+                    <span class="timer-time" id="timerDisplay" aria-live="polite">05:00</span>
+                    <span class="timer-label" id="timerLabel">準備中</span>
+                </div>
+            </div>
+
+            <!-- Duration Selector -->
+            <div class="duration-selector" role="radiogroup" aria-label="セッション時間を選択">
+                <button class="duration-btn active" data-duration="3" role="radio" aria-checked="true">
+                    <span class="duration-value">3</span><span class="duration-unit">分</span>
+                    <span class="badge badge-free">無料</span>
+                </button>
+                <button class="duration-btn" data-duration="5" role="radio" aria-checked="false">
+                    <span class="duration-value">5</span><span class="duration-unit">分</span>
+                    <span class="badge badge-free">無料</span>
+                </button>
+                <button class="duration-btn" data-duration="10" role="radio" aria-checked="false">
+                    <span class="duration-value">10</span><span class="duration-unit">分</span>
+                    <span class="badge badge-pro">Pro</span>
+                </button>
+                <button class="duration-btn" data-duration="15" role="radio" aria-checked="false">
+                    <span class="duration-value">15</span><span class="duration-unit">分</span>
+                    <span class="badge badge-pro">Pro</span>
+                </button>
+                <button class="duration-btn" data-duration="20" role="radio" aria-checked="false">
+                    <span class="duration-value">20</span><span class="duration-unit">分</span>
+                    <span class="badge badge-pro">Pro</span>
+                </button>
+                <button class="duration-btn" data-duration="30" role="radio" aria-checked="false">
+                    <span class="duration-value">30</span><span class="duration-unit">分</span>
+                    <span class="badge badge-pro">Pro</span>
+                </button>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn btn-primary btn-large" id="startBtn" aria-label="セッション開始">
+                    <span class="btn-icon">▶</span> 開始
+                </button>
+                <button class="btn btn-secondary" id="resetBtn" aria-label="リセット" style="display:none;">
+                    <span class="btn-icon">↺</span> リセット
+                </button>
+            </div>
+
+            <!-- Ambient Sound -->
+            <div class="sound-section">
+                <p class="sound-label">🎶 アンビエント音</p>
+                <div class="sound-options" role="radiogroup" aria-label="アンビエント音を選択">
+                    <button class="sound-btn active" data-sound="silence" role="radio" aria-checked="true">🔇 無音</button>
+                    <button class="sound-btn" data-sound="rain" role="radio" aria-checked="false">🌧️ 雨音</button>
+                    <button class="sound-btn" data-sound="forest" role="radio" aria-checked="false">🌲 森の音</button>
+                    <button class="sound-btn" data-sound="waves" role="radio" aria-checked="false">🌊 波の音</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Pro Upsell -->
+        <section class="upsell-card" id="upsellCard" role="complementary" aria-label="Proプランのご案内">
+            <div class="upsell-badge">✨ Pro</div>
+            <h3 class="upsell-title">もっと深くリラックス</h3>
+            <ul class="upsell-features">
+                <li>⏰ 10〜30分のロングセッション</li>
+                <li>🎵 高品質アンビエント音（10種以上）</li>
+                <li>📊 セッション履歴と統計</li>
+                <li>🎨 カスタムテーマ</li>
+            </ul>
+            <button class="btn btn-pro" id="upgradeBtn">Proプランを見る</button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer" role="contentinfo">
+            <p>🧘 Calm Moments &copy; 2026 | PWA対応</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
